@@ -2,6 +2,7 @@ from openai import OpenAI
 from typing import List
 from model.base_agent import LLMAgent
 import base64
+import os
 import traceback
 import time
 
@@ -21,7 +22,14 @@ class APIAgent(LLMAgent):
         else:
             self.max_tokens = 2048
 
-        if model_name in [
+        if os.environ.get("MEDXPERTQA_PARITY_MODEL") == model_name:
+            # Harbor parity runs: any OpenAI-compatible endpoint, configured from the environment.
+            print("Harbor parity")
+            self.client = OpenAI(
+                api_key=os.environ["OPENAI_API_KEY"],
+                base_url=os.environ.get("OPENAI_BASE_URL"),
+            )
+        elif model_name in [
             "o3-mini-2025-01-31",
             "o1-2024-12-17",
             "o1-preview-2024-09-12",

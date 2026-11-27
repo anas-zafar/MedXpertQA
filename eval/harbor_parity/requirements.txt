@@ -1,0 +1,3 @@
+nltk==3.9.1
+openai==1.65.1
+huggingface_hub>=0.24.0
